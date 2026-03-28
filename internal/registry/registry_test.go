@@ -110,7 +110,7 @@ func TestListReleases(t *testing.T) {
 	defer srv.Close()
 
 	req, _ := http.NewRequest("GET", srv.URL+"/test/TestLib", nil)
-	req.Header.Set("Accept", "application/vnd.swift.registry.v1+json")
+	req.Header.Set("Accept", "application/json")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		t.Fatal(err)
@@ -120,7 +120,7 @@ func TestListReleases(t *testing.T) {
 	if resp.StatusCode != 200 {
 		t.Fatalf("status = %d, want 200", resp.StatusCode)
 	}
-	if ct := resp.Header.Get("Content-Type"); ct != "application/vnd.swift.registry.v1+json" {
+	if ct := resp.Header.Get("Content-Type"); ct != "application/json" {
 		t.Errorf("content-type = %q", ct)
 	}
 	if cv := resp.Header.Get("Content-Version"); cv != "1" {
@@ -148,7 +148,7 @@ func TestGetRelease(t *testing.T) {
 	defer srv.Close()
 
 	req, _ := http.NewRequest("GET", srv.URL+"/test/TestLib/1.0.0", nil)
-	req.Header.Set("Accept", "application/vnd.swift.registry.v1+json")
+	req.Header.Set("Accept", "application/json")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		t.Fatal(err)

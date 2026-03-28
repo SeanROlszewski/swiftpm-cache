@@ -32,7 +32,7 @@ func main() {
 	h.Register(mux)
 
 	log.Printf("listening on %s", cfg.Server.Addr)
-	if err := http.ListenAndServe(cfg.Server.Addr, mux); err != nil {
+	if err := http.ListenAndServe(cfg.Server.Addr, registry.LoggingMiddleware(mux)); err != nil {
 		log.Fatalf("server error: %v", err)
 	}
 }

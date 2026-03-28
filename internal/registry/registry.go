@@ -4,6 +4,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"sort"
 	"strings"
@@ -25,6 +26,14 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /{scope}/{name}", h.ListReleases)
 	mux.HandleFunc("GET /{scope}/{name}/{version}", h.GetRelease)
 	mux.HandleFunc("GET /{scope}/{name}/{version}/Package.swift", h.GetManifest)
+}
+
+// LoggingMiddleware wraps a handler to log all requests.
+func LoggingMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		log.Printf(">> %s %s (Accept: %s)", r.Method, r.URL.String(), r.Header.Get("Accept"))
+		next.ServeHTTP(w, r)
+	})
 }
 
 // Health is a simple health check endpoint.
@@ -72,7 +81,7 @@ func (h *Handler) ListReleases(w http.ResponseWriter, r *http.Request) {
 		"releases": result,
 	}
 
-	w.Header().Set("Content-Type", "application/vnd.swift.registry.v1+json")
+	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Content-Version", contentVersion)
 	if len(versions) > 0 {
 		latest := versions[len(versions)-1]
@@ -132,7 +141,7 @@ func (h *Handler) GetRelease(w http.ResponseWriter, r *http.Request) {
 	versions := sortedVersions(releases)
 	links := versionLinks(baseURL(r), scope, name, version, versions)
 
-	w.Header().Set("Content-Type", "application/vnd.swift.registry.v1+json")
+	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Content-Version", contentVersion)
 	if links != "" {
 		w.Header().Set("Link", links)
@@ -193,7 +202,7 @@ func (h *Handler) LookupIdentifiers(w http.ResponseWriter, r *http.Request) {
 		"identifiers": ids,
 	}
 
-	w.Header().Set("Content-Type", "application/vnd.swift.registry.v1+json")
+	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Content-Version", contentVersion)
 	json.NewEncoder(w).Encode(resp)
 }
