@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sean-olszewski/swift-package-server/internal/cache"
+	"github.com/SeanROlszewski/swiftpmcache/internal/cache"
 )
 
 const contentVersion = "1"

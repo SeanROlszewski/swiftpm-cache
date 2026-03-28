@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sean-olszewski/swift-package-server/internal/config"
-	"github.com/sean-olszewski/swift-package-server/internal/git"
+	"github.com/SeanROlszewski/swiftpmcache/internal/config"
+	"github.com/SeanROlszewski/swiftpmcache/internal/git"
 )
 
 // Package represents a cached package with its scope, name, and git repo.

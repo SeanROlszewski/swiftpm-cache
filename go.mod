@@ -1,4 +1,4 @@
-module github.com/sean-olszewski/swift-package-server
+module github.com/SeanROlszewski/swiftpmcache
 
 go 1.26.1
 

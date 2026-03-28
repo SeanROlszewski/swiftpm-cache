@@ -1,4 +1,4 @@
-# swift-package-server
+# swiftpmcache
 
 A lightweight caching proxy that serves Swift packages to your team using the [Swift Package Registry](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0292-package-registry-service.md) protocol (SE-0292).
 
@@ -33,9 +33,9 @@ The server has one Go dependency ([BurntSushi/toml](https://github.com/BurntSush
 ### Build from source
 
 ```bash
-git clone https://github.com/sean-olszewski/swift-package-server.git
-cd swift-package-server
-go build -o swift-package-server ./cmd/swift-package-server
+git clone https://github.com/SeanROlszewski/swiftpmcache.git
+cd swiftpmcache
+go build -o swiftpmcache ./cmd/swiftpmcache
 ```
 
 ### Configure
@@ -90,7 +90,7 @@ Server settings:
 ### Run
 
 ```bash
-./swift-package-server -config config.toml
+./swiftpmcache -config config.toml
 ```
 
 The server will clone all configured repos on startup, then begin serving on the configured address.
@@ -98,13 +98,13 @@ The server will clone all configured repos on startup, then begin serving on the
 ### Run with Docker
 
 ```bash
-docker build -t swift-package-server .
+docker build -t swiftpmcache .
 
 docker run -d \
   -p 8080:8080 \
-  -v ./config.toml:/etc/swift-package-server/config.toml:ro \
+  -v ./config.toml:/etc/swiftpmcache/config.toml:ro \
   -v swift-pkg-data:/data \
-  swift-package-server
+  swiftpmcache
 ```
 
 ## Client setup

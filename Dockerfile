@@ -7,16 +7,16 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN CGO_ENABLED=0 go build -o /swift-package-server ./cmd/swift-package-server
+RUN CGO_ENABLED=0 go build -o /swiftpmcache ./cmd/swiftpmcache
 
 FROM alpine:3.21
 
 RUN apk add --no-cache git ca-certificates
 
-COPY --from=builder /swift-package-server /usr/local/bin/swift-package-server
+COPY --from=builder /swiftpmcache /usr/local/bin/swiftpmcache
 
 VOLUME /data
 EXPOSE 8080
 
-ENTRYPOINT ["swift-package-server"]
-CMD ["-config", "/etc/swift-package-server/config.toml"]
+ENTRYPOINT ["swiftpmcache"]
+CMD ["-config", "/etc/swiftpmcache/config.toml"]

@@ -5,9 +5,9 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/sean-olszewski/swift-package-server/internal/cache"
-	"github.com/sean-olszewski/swift-package-server/internal/config"
-	"github.com/sean-olszewski/swift-package-server/internal/registry"
+	"github.com/SeanROlszewski/swiftpmcache/internal/cache"
+	"github.com/SeanROlszewski/swiftpmcache/internal/config"
+	"github.com/SeanROlszewski/swiftpmcache/internal/registry"
 )
 
 func main() {

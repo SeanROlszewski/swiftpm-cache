@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sean-olszewski/swift-package-server/internal/cache"
-	"github.com/sean-olszewski/swift-package-server/internal/config"
+	"github.com/SeanROlszewski/swiftpmcache/internal/cache"
+	"github.com/SeanROlszewski/swiftpmcache/internal/config"
 )
 
 // createTestRepo creates a temporary git repo for integration tests.
