@@ -1,0 +1,21 @@
+[server]
+addr = ":8080"
+data_dir = "./data"
+sync_interval = "5m"
+
+[[repos]]
+url = "https://github.com/apple/swift-argument-parser"
+scope = "apple"
+name = "swift-argument-parser"
+
+[[repos]]
+url = "https://github.com/apple/swift-log"
+scope = "apple"
+name = "swift-log"
+
+# Example with authentication for a private repo:
+# [[repos]]
+# url = "https://github.com/my-org/internal-lib"
+# scope = "my-org"
+# name = "internal-lib"
+# token = "ghp_xxxxxxxxxxxxxxxxxxxx"
